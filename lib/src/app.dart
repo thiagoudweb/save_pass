@@ -1,5 +1,5 @@
 import 'package:device_preview_screenshot/device_preview_screenshot.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:save_pass/src/controller/sqlite_password_controller.dart';
 import 'package:save_pass/src/model/password_model.dart';
@@ -33,7 +33,6 @@ class App extends StatelessWidget {
             return MaterialApp(
               title: 'Save Pass',
               debugShowCheckedModeBanner: false,
-              useInheritedMediaQuery: true,
               locale: DevicePreview.locale(context),
               builder: DevicePreview.appBuilder,
               theme: AppTheme.dark,

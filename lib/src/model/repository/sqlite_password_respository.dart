@@ -1,4 +1,5 @@
 import 'package:save_pass/src/model/password_model.dart';
+import 'package:save_pass/src/model/profile_model.dart';
 import 'package:save_pass/src/model/repository/interface/i_password_repository.dart';
 import 'package:sqflite/sqflite.dart';
 
@@ -54,14 +55,40 @@ class SQlitePasswordRepository implements IPasswordRepository {
     return result.map((json) => PasswordModel.fromJson(json)).toList();
   }
 
+  Future<ProfileModel?> getProfile() async {
+    final result = await database.query('profile', where: 'id = ?', whereArgs: [1]);
+    return result.isEmpty ? null : ProfileModel.fromJson(result.first);
+  }
+
+  Future<void> saveProfile(ProfileModel profile) async {
+    await database.insert(
+      'profile',
+      profile.toJson(),
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  static Future<void> _createProfileTable(Database db) async {
+    await db.execute(
+      'CREATE TABLE IF NOT EXISTS profile(id INTEGER PRIMARY KEY CHECK(id = 1), '
+      'username TEXT NOT NULL, email TEXT NOT NULL, password TEXT NOT NULL)',
+    );
+  }
+
   static Future<Database> open() async {
     return openDatabase(
       'passwords.db',
-      version: 1,
-      onCreate: (db, version) {
-        return db.execute(
+      version: 2,
+      onCreate: (db, version) async {
+        await db.execute(
           'CREATE TABLE passwords(service_name TEXT PRIMARY KEY, username TEXT, password TEXT)',
         );
+        await _createProfileTable(db);
+      },
+      onUpgrade: (db, oldVersion, newVersion) async {
+        if (oldVersion < 2) {
+          await _createProfileTable(db);
+        }
       },
     );
   }

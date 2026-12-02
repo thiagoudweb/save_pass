@@ -1,11 +1,11 @@
 import 'package:flutter/widgets.dart';
 import 'package:save_pass/ui/colors.dart';
 import 'package:save_pass/ui/font_weights.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 /// App Text Style Definitions
 class AppTextStyle {
-  static final _baseTextStyle = GoogleFonts.roboto(
+  static const _baseTextStyle = TextStyle(
+    fontFamily: 'Roboto',
     color: AppColors.white,
     fontWeight: AppFontWeight.regular,
   );

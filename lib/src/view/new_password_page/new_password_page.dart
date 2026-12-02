@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:save_pass/src/controller/sqlite_password_controller.dart';
 import 'package:save_pass/src/model/password_model.dart';
 import 'package:save_pass/ui/colors.dart';
@@ -133,7 +133,7 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
                           .read<SQlitePasswordController>()
                           .addPassword(newPassword);
                     }
-                    if (!mounted) return;
+                    if (!context.mounted) return;
                     Navigator.pop(context, isEdit ? newPassword : null);
                   }
                 },
