@@ -1,3 +1,4 @@
+import 'package:save_pass/src/view/profile/profile_page.dart';
 import 'package:device_preview_screenshot/device_preview_screenshot.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -51,6 +52,28 @@ class App extends StatelessWidget {
                             ? settings.arguments as PasswordModel
                             : null,
                       ),
+                    );
+                  case '/profile':
+                    return MaterialPageRoute(
+                      builder: (context) {
+                        final controller =
+                            context.watch<SQlitePasswordController>();
+                        if (controller.profileLoaded) {
+                          return ProfilePage(
+                            profile: controller.profile,
+                            onSave: controller.saveProfile,
+                          );
+                        }
+                        return Scaffold(
+                          appBar: AppBar(title: const Text('Meu perfil')),
+                          body: Center(
+                            child: controller.loadFailed
+                                ? const Text(
+                                    'Não foi possível carregar o perfil.')
+                                : const CircularProgressIndicator(),
+                          ),
+                        );
+                      },
                     );
                   case '/login':
                     return MaterialPageRoute(

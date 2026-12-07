@@ -10,6 +10,10 @@ class AppTheme {
   /// Dark `ThemeData` for App UI.
   static ThemeData get dark {
     return ThemeData(
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: AppColors.primary,
+        brightness: Brightness.dark,
+      ),
       primaryColor: AppColors.primary,
       scaffoldBackgroundColor: AppColors.black900,
       appBarTheme: _appBarTheme,
@@ -161,6 +165,7 @@ class AppTheme {
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(30)),
         ),
+        foregroundColor: AppColors.white,
         backgroundColor: AppColors.primary,
         fixedSize: const Size(208, 54),
       ),
